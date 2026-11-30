@@ -36,13 +36,19 @@ Text and item tables live in `src/data/`: `text.js` (keepsakes, `SLOGANS` graffi
 ## Project layout
 
 ```
-index.html            markup only (HUD, menus, map)
-src/main.js           the game: world, actors, systems, loop
-src/core/             math, seeded RNG, DOM helpers
-src/config/tuning.js  balance settings
-src/data/             geo.json (map), text, item tables
-src/styles/main.css   all styles
+index.html             markup only (HUD, menus, map)
+src/main.js            gameplay: state, items, army, systems, input, HUD, map, loop
+src/render/            renderer and lights, post-processing shader, textures,
+                       geometry batching, sky/smoke/dust
+src/world/             terrain, colliders, ruins, camps, tunnel network
+src/actors/people.js   people and the child
+src/core/              math, seeded RNG, DOM helpers
+src/config/tuning.js   balance settings
+src/data/              geo.json (map), text, item tables
+src/styles/main.css    all styles
 ```
+
+The world is generated from a seeded RNG while modules load, so `main.js` imports the `render/`, `world/` and `actors/` modules in a fixed order. Keep that order when adding imports, or the world will come out different.
 
 `npm run format` runs Prettier.
 
