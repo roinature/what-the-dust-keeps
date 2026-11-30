@@ -6,6 +6,20 @@ The child never fights. Being caught or collapsing fades out, and he wakes back 
 
 ## Play
 
+**[Play in your browser: roinature.github.io/what-the-dust-keeps](https://roinature.github.io/what-the-dust-keeps/)**
+
+<a href="https://roinature.github.io/what-the-dust-keeps/"><img src="public/qr.svg" alt="QR code that opens the game" width="160"></a>
+
+Scan the code to play on a phone or tablet.
+
+### Controls
+
+**Phone and tablet:** touch controls turn on automatically. Use the left thumbstick to walk and turn, drag anywhere else to look around, and tap the on-screen buttons to jump, run, crouch, light the lantern, shout and open the map. Tap the blue button for actions, and the bag items to eat, drink or heal. Turn the phone sideways for a wider view. Add `?touch` to the URL to force touch controls on.
+
+**Desktop:** W/S walk, A/D turn, mouse to look, Shift run, C crouch, Space jump, E interact, F lantern, G shout, 1/2/3 eat/drink/heal, M map.
+
+## Run locally
+
 ```bash
 npm install
 npm run dev      # dev server with hot reload
@@ -15,9 +29,7 @@ Then open the URL Vite prints (http://localhost:5173 by default). Fonts load fro
 
 `npm run build` writes a static site to `dist/` that can be hosted anywhere, including a GitHub Pages subpath. `npm run preview` serves that build locally.
 
-**Desktop:** W/S walk, A/D turn, mouse to look, Shift run, C crouch, Space jump, E interact, F lantern, G shout, 1/2/3 eat/drink/heal, M map.
-
-**Phone and tablet:** touch controls turn on automatically: a left thumbstick to walk and turn, drag to look, and on-screen buttons. Add `?touch` to the URL to force them on.
+Pushing to `main` builds the game and deploys it to GitHub Pages (see [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml)). If the game moves to another address, change `homepage` in `package.json`, run `npm run qr` to redraw `public/qr.svg`, and update the link in `index.html` and this README.
 
 ## Tuning
 
