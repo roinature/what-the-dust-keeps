@@ -4,3 +4,7 @@ index.before-*.html
 # editor / tool settings
 .claude/
 .DS_Store
+
+# build
+node_modules/
+dist/
