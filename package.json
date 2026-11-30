@@ -2,16 +2,19 @@
   "name": "what-the-dust-keeps",
   "private": true,
   "version": "0.1.0",
+  "homepage": "https://roinature.github.io/what-the-dust-keeps/",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "qr": "node scripts/make-qr.mjs"
   },
   "devDependencies": {
     "prettier": "3.10.1",
+    "qrcode": "1.5.4",
     "vite": "8.4.0"
   },
   "dependencies": {

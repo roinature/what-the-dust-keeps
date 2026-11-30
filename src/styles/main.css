@@ -228,6 +228,44 @@ button.alt {
   font-size: 18px;
   margin-top: 14px;
 }
+/* link and QR code on the start screen; phones get a share button instead of the QR */
+.playlink {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 18px;
+  font-size: 18px;
+  line-height: 1.25;
+}
+.playlink .qr {
+  flex: none;
+  width: 96px;
+  height: 96px;
+  border-radius: 6px;
+  box-shadow: 0 1px 6px #4a3d3333;
+}
+.playlink span,
+.playlink a {
+  display: block;
+}
+.playlink a {
+  color: var(--blue);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.playlink button {
+  margin: 6px 0 0;
+  font-size: 20px;
+  padding: 3px 16px;
+}
+body.touch .playlink .qr,
+body.touch .playlink .qrHint {
+  display: none;
+}
+body.touch .playlink {
+  font-size: 16px;
+  margin-top: 12px;
+}
 #mini {
   top: 78px;
   right: 24px;
@@ -541,6 +579,14 @@ body.touch .card p {
     font-size: 14px;
     margin-top: 8px;
     gap: 2px 10px;
+  }
+  .playlink {
+    font-size: 14px;
+    margin-top: 8px;
+  }
+  .playlink .qr {
+    width: 72px;
+    height: 72px;
   }
 }
 #mapClose {
