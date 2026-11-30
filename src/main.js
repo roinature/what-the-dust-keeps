@@ -24,9 +24,11 @@ import { initTouch } from './input/touch.js';
 import { loop } from './loop.js';
 import { begin, stored } from './state/game.js';
 import { drawSheet, initMap } from './ui/map.js';
+import { initShare } from './ui/share.js';
 
 initInput();
 initTouch();
+initShare();
 $('start').onclick = () => begin();
 $('cont').onclick = () => begin(stored());
 $('cont').hidden = !stored();
