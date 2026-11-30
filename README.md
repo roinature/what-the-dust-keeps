@@ -36,13 +36,27 @@ Text and item tables live in `src/data/`: `text.js` (keepsakes, `SLOGANS` graffi
 ## Project layout
 
 ```
-index.html            markup only (HUD, menus, map)
-src/main.js           the game: world, actors, systems, loop
-src/core/             math, seeded RNG, DOM helpers
-src/config/tuning.js  balance settings
-src/data/             geo.json (map), text, item tables
-src/styles/main.css   all styles
+index.html                markup only (HUD, menus, map)
+src/main.js               startup: imports modules in order, wires input, starts the loop
+src/loop.js               per-frame step(), render(), resolution watchdog
+src/state/                game.js (save state G, player P, days, saving), session.js (mode, camera, timers)
+src/systems/              gameplay: player, army, items, actions, distribution, cart,
+                          looters, strikes, tunnel navigation, ambient world, camera
+src/actors/               meshes for people, soldiers, crowd, cart, looters, items, strike effects
+src/world/                terrain, colliders, ruins, camps, tunnel network
+src/render/               renderer and lights, post-processing shader, textures, batching, sky
+src/ui/                   HUD, map and minimap, on-screen messages
+src/input/                keyboard and mouse, touch controls
+src/audio/sfx.js          sound effects and ambience
+src/core/                 math, seeded RNG, DOM helpers
+src/config/tuning.js      balance settings
+src/data/                 geo.json (map), text, item tables
+src/debug.js              window.__g, a handle for poking at the game from the console
 ```
+
+The world and its actors are generated from a seeded RNG while their modules load. `main.js` imports `render/`, `world/` and `actors/` first, in a fixed order, so the world comes out the same every time. Keep that order, and keep `actors/` free of imports from `systems/`, `state/` and `ui/`.
+
+Modules in `systems/`, `state/`, `ui/` and `input/` import each other freely, so they must not run game code while loading. Put DOM and event wiring in an `init*()` function called from `main.js`. Shared values that several modules change belong in `state/session.js`.
 
 `npm run format` runs Prettier.
 
