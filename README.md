@@ -6,13 +6,14 @@ The child never fights. Being caught or collapsing fades out, and he wakes back 
 
 ## Play
 
-It is a single file. Open `index.html` in a browser, or serve the folder:
-
 ```bash
-python3 -m http.server 8765
+npm install
+npm run dev      # dev server with hot reload
 ```
 
-Then open http://localhost:8765. three.js and the fonts load from CDNs, so it needs an internet connection.
+Then open the URL Vite prints (http://localhost:5173 by default). Fonts load from Google Fonts, so it needs an internet connection.
+
+`npm run build` writes a static site to `dist/` that can be hosted anywhere, including a GitHub Pages subpath. `npm run preview` serves that build locally.
 
 **Desktop:** W/S walk, A/D turn, mouse to look, Shift run, C crouch, Space jump, E interact, F lantern, G shout, 1/2/3 eat/drink/heal, M map.
 
@@ -20,16 +21,30 @@ Then open http://localhost:8765. three.js and the fonts load from CDNs, so it ne
 
 ## Tuning
 
-Balance settings are plain objects near the code they control in `index.html`:
+Balance settings are plain objects in [`src/config/tuning.js`](src/config/tuning.js):
 
-| Object | Controls |
-|---|---|
-| `UB` | Underground: lantern drain, hunger, darkness, supplies |
-| `AS` | Air strikes: frequency, warning time, damage radius |
-| `DC` | Food distribution: hours, queue speed, stock, scramble |
-| `RC` | Night looters: how strong shouting, light and the pot are |
-| `KC` | Donkey cart: how often, speed, hours |
-| `SLOGANS` | Graffiti text |
+| Object | Controls                                                  |
+| ------ | --------------------------------------------------------- |
+| `UB`   | Underground: lantern drain, hunger, darkness, supplies    |
+| `AS`   | Air strikes: frequency, warning time, damage radius       |
+| `DC`   | Food distribution: hours, queue speed, stock, scramble    |
+| `RC`   | Night looters: how strong shouting, light and the pot are |
+| `KC`   | Donkey cart: how often, speed, hours                      |
+
+Text and item tables live in `src/data/`: `text.js` (keepsakes, `SLOGANS` graffiti) and `items.js` (item kinds, food kinds, weapons).
+
+## Project layout
+
+```
+index.html            markup only (HUD, menus, map)
+src/main.js           the game: world, actors, systems, loop
+src/core/             math, seeded RNG, DOM helpers
+src/config/tuning.js  balance settings
+src/data/             geo.json (map), text, item tables
+src/styles/main.css   all styles
+```
+
+`npm run format` runs Prettier.
 
 ## Credits
 
